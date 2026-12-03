@@ -5,7 +5,6 @@ import {
   ShoppingBag,
   Leaf,
   Sparkles,
-  Droplets,
   X,
   Minus,
   Plus,
@@ -441,22 +440,134 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="hero-art">
+              <div className="hero-art" aria-label="Jardín botánico animado con lavanda, abejas y brisa">
                 <div className="art-circle"></div>
-                <div className="art-card art-card-one">
-                  <span>CAPILAR</span>
-                  <div className="produce-icon">
-                    <Leaf size={44} strokeWidth={1.5} />
-                  </div>
-                  <b>Romero & Ortiga</b>
-                </div>
-                <div className="art-card art-card-two">
-                  <div className="produce-icon">
-                    <Droplets size={38} strokeWidth={1.5} />
-                  </div>
-                  <span>RITUAL DIARIO</span>
-                  <b>Cuida tu cuerpo</b>
-                </div>
+
+                {/* Detalle de viento / brisa */}
+                <svg className="wind-lines" viewBox="0 0 360 220" fill="none" aria-hidden="true">
+                  <path
+                    className="wind-path wind-path-1"
+                    d="M24 62 C85 48, 125 78, 188 60 C215 52, 232 34, 218 22 C206 12, 192 22, 198 34"
+                  />
+                  <path
+                    className="wind-path wind-path-2"
+                    d="M45 112 C110 98, 165 126, 245 104 C274 96, 288 76, 274 65 C262 56, 250 66, 256 77"
+                  />
+                  <path
+                    className="wind-path wind-path-3"
+                    d="M72 158 C135 148, 185 168, 255 152"
+                  />
+                </svg>
+
+                {/* Ilustración del jardín botánico animado */}
+                <svg className="botanical-garden-svg" viewBox="0 0 340 280" fill="none" aria-hidden="true">
+                  <ellipse cx="170" cy="242" rx="126" ry="20" fill="#132944" fillOpacity="0.12" />
+                  <path
+                    d="M52 240 C95 216, 245 216, 288 240 C260 254, 80 254, 52 240 Z"
+                    fill="#132944"
+                  />
+
+                  {/* Planta 1: Lavanda animada */}
+                  <g className="sway-lavender">
+                    <path d="M128 226 C104 202, 92 184, 86 164 C104 176, 118 196, 130 224" fill="#2f5d46" />
+                    <path d="M132 226 C122 196, 118 176, 118 154 C130 172, 135 194, 134 226" fill="#3c7357" />
+                    <path d="M136 226 C150 202, 164 186, 174 168 C158 178, 145 198, 136 226" fill="#2f5d46" />
+
+                    <path d="M131 226 Q116 155 104 92" stroke="#3c7357" strokeWidth="2.6" strokeLinecap="round" />
+                    <path d="M133 226 Q132 145 132 74" stroke="#2f5d46" strokeWidth="2.8" strokeLinecap="round" />
+                    <path d="M135 226 Q150 158 162 98" stroke="#3c7357" strokeWidth="2.5" strokeLinecap="round" />
+
+                    <g fill="#7c5ba6">
+                      <ellipse cx="101" cy="116" rx="5" ry="3.2" transform="rotate(-22 101 116)" />
+                      <ellipse cx="108" cy="113" rx="5" ry="3.2" transform="rotate(18 108 113)" />
+                      <ellipse cx="99" cy="105" rx="4.8" ry="3" transform="rotate(-22 99 105)" />
+                      <ellipse cx="106" cy="102" rx="4.8" ry="3" transform="rotate(18 106 102)" />
+                      <ellipse cx="102" cy="93" rx="4.4" ry="2.8" />
+                    </g>
+
+                    <g fill="#6b4897">
+                      <ellipse cx="128" cy="104" rx="5.4" ry="3.4" transform="rotate(-20 128 104)" />
+                      <ellipse cx="136" cy="101" rx="5.4" ry="3.4" transform="rotate(20 136 101)" />
+                      <ellipse cx="127" cy="92" rx="5.2" ry="3.2" transform="rotate(-20 127 92)" />
+                      <ellipse cx="135" cy="89" rx="5.2" ry="3.2" transform="rotate(20 135 89)" />
+                      <ellipse cx="129" cy="80" rx="4.6" ry="3" transform="rotate(-18 129 80)" />
+                      <ellipse cx="135" cy="78" rx="4.6" ry="3" transform="rotate(18 135 78)" />
+                      <ellipse cx="132" cy="70" rx="4.2" ry="2.8" />
+                    </g>
+
+                    <g fill="#8c6bb5">
+                      <ellipse cx="158" cy="120" rx="4.8" ry="3" transform="rotate(-20 158 120)" />
+                      <ellipse cx="165" cy="117" rx="4.8" ry="3" transform="rotate(20 165 117)" />
+                      <ellipse cx="159" cy="108" rx="4.5" ry="2.8" transform="rotate(-18 159 108)" />
+                      <ellipse cx="165" cy="106" rx="4.5" ry="2.8" transform="rotate(18 165 106)" />
+                      <ellipse cx="162" cy="97" rx="4" ry="2.6" />
+                    </g>
+                  </g>
+
+                  {/* Planta 2: Planta botánica floral / manzanilla */}
+                  <g className="sway-chamomile">
+                    <path d="M214 228 C196 208, 186 194, 180 178 C196 186, 206 202, 215 226" fill="#2f5d46" />
+                    <path d="M218 228 C236 210, 248 196, 256 180 C240 188, 228 204, 218 226" fill="#3c7357" />
+
+                    <path d="M216 228 Q210 176 202 134" stroke="#3c7357" strokeWidth="2.5" strokeLinecap="round" />
+                    <path d="M217 228 Q224 168 232 122" stroke="#2f5d46" strokeWidth="2.6" strokeLinecap="round" />
+                    <path d="M217 192 Q242 172 258 156" stroke="#3c7357" strokeWidth="2" strokeLinecap="round" />
+
+                    <g transform="translate(202 132)">
+                      <g fill="#fffdf9" stroke="#132944" strokeWidth="0.6">
+                        <ellipse cx="0" cy="-8" rx="3.4" ry="6.2" />
+                        <ellipse cx="0" cy="8" rx="3.4" ry="6.2" />
+                        <ellipse cx="-8" cy="0" rx="6.2" ry="3.4" />
+                        <ellipse cx="8" cy="0" rx="6.2" ry="3.4" />
+                        <ellipse cx="-5.6" cy="-5.6" rx="3.4" ry="5.8" transform="rotate(-45 -5.6 -5.6)" />
+                        <ellipse cx="5.6" cy="-5.6" rx="3.4" ry="5.8" transform="rotate(45 5.6 -5.6)" />
+                        <ellipse cx="-5.6" cy="5.6" rx="3.4" ry="5.8" transform="rotate(45 -5.6 5.6)" />
+                        <ellipse cx="5.6" cy="5.6" rx="3.4" ry="5.8" transform="rotate(-45 5.6 5.6)" />
+                      </g>
+                      <circle cx="0" cy="0" r="4.6" fill="#d99b26" />
+                    </g>
+
+                    <g transform="translate(232 120)">
+                      <g fill="#fffdf9" stroke="#132944" strokeWidth="0.6">
+                        <ellipse cx="0" cy="-9" rx="3.6" ry="6.6" />
+                        <ellipse cx="0" cy="9" rx="3.6" ry="6.6" />
+                        <ellipse cx="-9" cy="0" rx="6.6" ry="3.6" />
+                        <ellipse cx="9" cy="0" rx="6.6" ry="3.6" />
+                        <ellipse cx="-6.2" cy="-6.2" rx="3.6" ry="6.2" transform="rotate(-45 -6.2 -6.2)" />
+                        <ellipse cx="6.2" cy="-6.2" rx="3.6" ry="6.2" transform="rotate(45 6.2 -6.2)" />
+                        <ellipse cx="-6.2" cy="6.2" rx="3.6" ry="6.2" transform="rotate(45 -6.2 6.2)" />
+                        <ellipse cx="6.2" cy="6.2" rx="3.6" ry="6.2" transform="rotate(-45 6.2 6.2)" />
+                      </g>
+                      <circle cx="0" cy="0" r="5" fill="#d99b26" />
+                    </g>
+
+                    <circle cx="259" cy="155" r="5" fill="#fffdf9" stroke="#132944" strokeWidth="0.6" />
+                    <circle cx="259" cy="155" r="2.3" fill="#d99b26" />
+                  </g>
+
+                  {/* Abeja 1 */}
+                  <g className="bee-flight-one">
+                    <g transform="translate(168 68)">
+                      <ellipse className="bee-wing" cx="-2" cy="-6" rx="5" ry="2.6" fill="#ffffff" fillOpacity="0.82" />
+                      <ellipse className="bee-wing" cx="3" cy="-6" rx="5" ry="2.6" fill="#ffffff" fillOpacity="0.82" />
+                      <ellipse cx="0" cy="0" rx="7.5" ry="5.2" fill="#e5a920" stroke="#132944" strokeWidth="0.8" />
+                      <path d="M-2.5 -4.6 L-2.5 4.6 M1.5 -4.6 L1.5 4.6" stroke="#132944" strokeWidth="1.8" />
+                      <circle cx="6.2" cy="-1.2" r="1.2" fill="#132944" />
+                    </g>
+                  </g>
+
+                  {/* Abeja 2 */}
+                  <g className="bee-flight-two">
+                    <g transform="translate(254 88)">
+                      <ellipse className="bee-wing" cx="-2" cy="-5" rx="4.2" ry="2.2" fill="#ffffff" fillOpacity="0.82" />
+                      <ellipse className="bee-wing" cx="2.5" cy="-5" rx="4.2" ry="2.2" fill="#ffffff" fillOpacity="0.82" />
+                      <ellipse cx="0" cy="0" rx="6.2" ry="4.4" fill="#e5a920" stroke="#132944" strokeWidth="0.8" />
+                      <path d="M-2 -3.8 L-2 3.8 M1.2 -3.8 L1.2 3.8" stroke="#132944" strokeWidth="1.5" />
+                      <circle cx="5" cy="-1" r="1" fill="#132944" />
+                    </g>
+                  </g>
+                </svg>
+
                 <div className="art-sticker">
                   100%
                   <br />
