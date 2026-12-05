@@ -14,7 +14,9 @@ import {
   CheckCircle2,
   FlaskConical,
   ShieldCheck,
-  Sprout
+  Sprout,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import ProductCard from './components/ProductCard.jsx';
 import { getProducts } from './services/products.js';
@@ -22,12 +24,16 @@ import { supabase } from './lib/supabase.js';
 
 const money = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
 
+const STUDENTS_HERO_IMAGE = '/estudiantes-procesos.jpg';
+
 const TECHNICAL_PROCESSES = [
   {
-    code: 'FÓRMULA 01 · JABÓN DERMOLIMPIADOR',
+    code: 'FÓRMULA 01 · DERMOLIMPIADOR',
     title: 'Jabón Botánico para Salpullido y Piel Sensible',
+    benefit: 'Calma, limpia suavemente y equilibra pieles reactivas sin resecar.',
+    keyActives: ['Ortiga', 'Manzanilla', 'Caléndula', 'Aceite de oliva y almendras'],
     ingredients:
-      'Ingredientes: Ralladura de jabón blanco neutro (400 g), ortiga (20–30 g), manzanilla (20–50 g), caléndula (20–50 g), aceite de oliva (1 cda), glicerina vegetal (1 cda), aceite de almendras dulces (1 cda) y decocción herbal (¼ L).',
+      'Ralladura de jabón blanco neutro (400 g), ortiga (20–30 g), manzanilla (20–50 g), caléndula (20–50 g), aceite de oliva (1 cda), glicerina vegetal (1 cda), aceite de almendras dulces (1 cda) y decocción herbal (¼ L).',
     procedure: [
       'Decocción extractiva: Se hierven en ¼ L de agua las partes flexibles de ortiga, manzanilla y caléndula para liberar sus metabolitos hidrosolubles.',
       'Integración de fase base: Se incorpora la ralladura del jabón al cocimiento caliente junto con la glicerina, el aceite de oliva y el aceite de almendras dulces.',
@@ -35,10 +41,12 @@ const TECHNICAL_PROCESSES = [
     ]
   },
   {
-    code: 'FÓRMULA 02 · JABÓN CIRCULATORIO Y TONIFICANTE',
+    code: 'FÓRMULA 02 · CIRCULATORIO Y TONIFICANTE',
     title: 'Jabón Auxiliar para Úlceras Varicosas y Regeneración Cutánea',
+    benefit: 'Acompaña la recuperación cutánea con acción tonificante, fresca y reparadora.',
+    keyActives: ['Caléndula', 'Sábila', 'Romero', 'Hojas de aguacate'],
     ingredients:
-      'Ingredientes: Jabón base neutro, caléndula (20–30 g), sábila (1 penca fresca), manzanilla (20–50 g), hojas de aguacate (10–15 hojas), acículas de romero (10–20 g), aceite de almendras (1 cda), aceite de oliva (1 cda), glicerina (1 cda) y agua (½ L).',
+      'Jabón base neutro, caléndula (20–30 g), sábila (1 penca fresca), manzanilla (20–50 g), hojas de aguacate (10–15 hojas), acículas de romero (10–20 g), aceite de almendras (1 cda), aceite de oliva (1 cda), glicerina (1 cda) y agua (½ L).',
     procedure: [
       'Extracción acuosa: En ½ L de agua se hierven los tallos y acículas de romero junto con las hojas de aguacate; se deja enfriar y se filtra.',
       'Fusión y emulsión: Se regresa el filtrado al fuego, se añade la ralladura de jabón, pulpa de sábila, extractos de caléndula y manzanilla, más los aceites y glicerina.',
@@ -48,8 +56,10 @@ const TECHNICAL_PROCESSES = [
   {
     code: 'FÓRMULA 03 · UNGÜENTO RUBEFACIENTE',
     title: 'Bálsamo Analgésico para Dolor Muscular, Articular y Várices',
+    benefit: 'Sensación reconfortante de alivio focalizado para zonas tensas o cansadas.',
+    keyActives: ['Salicilato de metilo', 'Alcanfor', 'Extractos calmantes'],
     ingredients:
-      'Ingredientes: Salicilato de metilo, sales de alcanfor, vehículos emolientes y extractos herbales calmantes.',
+      'Salicilato de metilo, sales de alcanfor, vehículos emolientes y extractos herbales calmantes.',
     procedure: [
       'Solubilización activa: Se mezcla el salicilato de metilo con las sales de alcanfor agitando hasta su completa disolución.',
       'Homogeneización: Se incorporan gradualmente los excipientes base mezclando de forma constante hasta obtener una textura uniforme.',
@@ -59,8 +69,10 @@ const TECHNICAL_PROCESSES = [
   {
     code: 'FÓRMULA 04 · GEL BOTÁNICO PROTECTOR',
     title: 'Gel Repelente, Acaricida y Parasiticida Capilar',
+    benefit: 'Textura ligera y limpia con extractos macerados de alta concentración botánica.',
+    keyActives: ['Floripondio', 'Conguera', 'Paraíso', 'Higuerilla y ruda'],
     ingredients:
-      'Ingredientes: Gel base neutro (1 L o 1 kg) y tintura botánica concentrada (400 ml) macerada de floripondio, conguera, paraíso, higuerilla y ruda.',
+      'Gel base neutro (1 L o 1 kg) y tintura botánica concentrada (400 ml) macerada de floripondio, conguera, paraíso, higuerilla y ruda.',
     procedure: [
       'Estandarización de tintura: Se emplean 400 ml de extracto hidroalcohólico rico en alcaloides y terpenos vegetales de acción defensiva.',
       'Incorporación en frío: Se mezcla el gel base con la tintura botánica en proporción 1:0.4 agitando hasta lograr un gel cristalino y homogéneo.',
@@ -70,8 +82,10 @@ const TECHNICAL_PROCESSES = [
   {
     code: 'FÓRMULA 05 · LÍNEA CAPILAR Y EMULSIONES',
     title: 'Shampoos Botánicos y Cremas Hidratantes (Formulación Base)',
+    benefit: 'Limpieza suave y nutrición diaria sin sulfatos agresivos ni pesadez.',
+    keyActives: ['Romero', 'Ortiga', 'Manzanilla', 'Caléndula y sábila'],
     ingredients:
-      'Ingredientes: Base limpiadora suave libre de sulfatos agresivos (shampoos) o fase oleosa con aceite de oliva, almendras dulces y glicerina (cremas), enriquecidas con infusiones y tinturas de romero, ortiga, manzanilla, caléndula y sábila.',
+      'Base limpiadora suave libre de sulfatos agresivos (shampoos) o fase oleosa con aceite de oliva, almendras dulces y glicerina (cremas), enriquecidas con infusiones y tinturas de romero, ortiga, manzanilla, caléndula y sábila.',
     procedure: [
       'Fase acuosa herbal: Se prepara una infusión o decocción controlada de las plantas seleccionadas para preservar flavonoides y ácidos fenólicos.',
       'Emulsión y ajuste: Se integra la fase herbal a la base limpia del shampoo o crema a temperatura controlada para evitar la degradación térmica de los activos.',
@@ -118,6 +132,7 @@ export default function App() {
   const [category, setCategory] = useState('Todos');
   const [activeTab, setActiveTab] = useState('inicio');
   const [storageWarning, setStorageWarning] = useState('');
+  const [openProcessCode, setOpenProcessCode] = useState(null);
 
   const [customer, setCustomer] = useState(() => {
     try {
@@ -769,37 +784,74 @@ export default function App() {
 
         {activeTab === 'procesos' && (
           <section className="story-section">
-            <div className="story-hero-box">
-              <span className="eyebrow">
-                <span className="eyebrow-line" /> FORMULACIÓN HERBAL TECNIFICADA
-              </span>
-              <h2>
-                Fórmulas y procedimientos
-                <br />
-                <em>de elaboración artesanal.</em>
-              </h2>
-              <p>
-                Cada lote se prepara mediante decocciones extractivas, tinturas maceradas y
-                emulsiones controladas para conservar íntegros los metabolitos de cada planta.
-              </p>
+            <div
+              className="students-hero-banner"
+              style={{ backgroundImage: `url(${STUDENTS_HERO_IMAGE})` }}
+            >
+              <div className="students-hero-overlay">
+                <span className="eyebrow students-eyebrow">
+                  <span className="eyebrow-line students-line" /> LABORATORIO Y FORMULACIÓN BOTÁNICA
+                </span>
+                <h2>
+                  Fórmulas y procedimientos
+                  <br />
+                  <em>de elaboración artesanal.</em>
+                </h2>
+                <p>
+                  Investigación, extracción botánica y control de lote para conservar íntegros los
+                  metabolitos activos de cada planta.
+                </p>
+              </div>
             </div>
 
-            <div className="tech-grid">
-              {TECHNICAL_PROCESSES.map(item => (
-                <article className="tech-card" key={item.code}>
-                  <div className="tech-card-head">
-                    <span className="eyebrow">{item.code}</span>
-                    <FlaskConical size={18} />
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p className="tech-ingredients">{item.ingredients}</p>
-                  <ol className="tech-steps">
-                    {item.procedure.map((step, index) => (
-                      <li key={index}>{step}</li>
-                    ))}
-                  </ol>
-                </article>
-              ))}
+            <div className="minimal-formula-grid">
+              {TECHNICAL_PROCESSES.map((item, idx) => {
+                const isOpen = openProcessCode === item.code;
+                return (
+                  <article className="formula-minimal-card" key={item.code}>
+                    <div className="formula-top-row">
+                      <span className="formula-index">0{idx + 1}</span>
+                      <span className="formula-badge">
+                        <FlaskConical size={13} /> {item.code}
+                      </span>
+                    </div>
+
+                    <h3>{item.title}</h3>
+                    <p className="formula-benefit">{item.benefit}</p>
+
+                    <div className="formula-chips">
+                      {item.keyActives.map(activeName => (
+                        <span className="formula-chip" key={activeName}>
+                          {activeName}
+                        </span>
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      className="formula-toggle-btn"
+                      onClick={() => setOpenProcessCode(isOpen ? null : item.code)}
+                      aria-expanded={isOpen}
+                    >
+                      <span>{isOpen ? 'Ocultar fórmula y pasos' : 'Ver ingredientes y proceso'}</span>
+                      {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                    </button>
+
+                    {isOpen && (
+                      <div className="formula-details">
+                        <p className="tech-ingredients">
+                          <strong>Ingredientes:</strong> {item.ingredients}
+                        </p>
+                        <ol className="tech-steps">
+                          {item.procedure.map((step, stepIdx) => (
+                            <li key={stepIdx}>{step}</li>
+                          ))}
+                        </ol>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
             </div>
 
             <div className="bottom-banner story-cta-box">
