@@ -119,7 +119,6 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('inicio');
   const [storageWarning, setStorageWarning] = useState('');
 
-  // Estado de cliente (registro / inicio de sesión)
   const [customer, setCustomer] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('carstore-customer') || 'null');
@@ -148,7 +147,6 @@ export default function App() {
   const [authLoading, setAuthLoading] = useState(false);
   const [authFeedback, setAuthFeedback] = useState({ type: '', text: '' });
 
-  // Estado del carrito
   const [cart, setCart] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('carstore-cart') || '[]');
@@ -544,7 +542,7 @@ export default function App() {
               </div>
 
               <div className="hero-art" aria-label="Jardín botánico animado con lavanda, abejas y brisa">
-                <div className="art-circle"></div>
+                <div className="art-circle" />
 
                 <svg className="wind-lines" viewBox="0 0 360 220" fill="none" aria-hidden="true">
                   <path
@@ -1171,71 +1169,4 @@ export default function App() {
       )}
     </div>
   );
-}
-2. Agrega estos estilos al final de src\styles\styles.css
-Pega este bloque justo antes de @media (max-width: 800px) (o al final del archivo src\styles\styles.css) para que las tarjetas de Procesos y Respaldo Científico se vean ordenadas y con la misma estética:
-
-CSS
-/* Tarjetas de fórmulas tecnificadas y respaldo científico */
-.tech-grid {
-  display: grid;
-  gap: 20px;
-  margin-top: 26px;
-}
-
-.tech-card {
-  background: var(--beige-card);
-  border: 1px solid var(--beige-border);
-  border-top: 4px solid var(--navy);
-  border-radius: 10px;
-  padding: 26px 28px;
-  box-shadow: 0 10px 26px rgba(19, 41, 68, 0.05);
-}
-
-.tech-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--wine);
-}
-
-.tech-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--navy);
-  margin: 10px 0 12px;
-}
-
-.tech-ingredients {
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--wine);
-  background: var(--beige-bg);
-  border-left: 3px solid var(--wine);
-  padding: 11px 14px;
-  border-radius: 6px;
-  margin: 0 0 14px;
-  font-weight: 500;
-}
-
-.tech-steps,
-.science-list {
-  margin: 0;
-  padding-left: 20px;
-  display: grid;
-  gap: 9px;
-  font-size: 13px;
-  line-height: 1.75;
-  color: var(--text-muted);
-}
-
-.banner-secondary {
-  border-color: rgba(246, 242, 234, 0.75);
-  color: var(--beige-bg);
-}
-
-.banner-secondary:hover {
-  background: var(--beige-bg);
-  color: var(--navy);
 }
