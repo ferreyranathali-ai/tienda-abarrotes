@@ -11,13 +11,103 @@ import {
   Trash2,
   User,
   LogOut,
-  CheckCircle2
+  CheckCircle2,
+  FlaskConical,
+  ShieldCheck,
+  Sprout
 } from 'lucide-react';
 import ProductCard from './components/ProductCard.jsx';
 import { getProducts } from './services/products.js';
 import { supabase } from './lib/supabase.js';
 
 const money = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+
+const TECHNICAL_PROCESSES = [
+  {
+    code: 'FÓRMULA 01 · JABÓN DERMOLIMPIADOR',
+    title: 'Jabón Botánico para Salpullido y Piel Sensible',
+    ingredients:
+      'Ingredientes: Ralladura de jabón blanco neutro (400 g), ortiga (20–30 g), manzanilla (20–50 g), caléndula (20–50 g), aceite de oliva (1 cda), glicerina vegetal (1 cda), aceite de almendras dulces (1 cda) y decocción herbal (¼ L).',
+    procedure: [
+      'Decocción extractiva: Se hierven en ¼ L de agua las partes flexibles de ortiga, manzanilla y caléndula para liberar sus metabolitos hidrosolubles.',
+      'Integración de fase base: Se incorpora la ralladura del jabón al cocimiento caliente junto con la glicerina, el aceite de oliva y el aceite de almendras dulces.',
+      'Homogeneización térmica: Se lleva a fuente de calor con agitación constante hasta obtener una pasta suave y uniforme, finalizando con el vertido en moldes para su curado.'
+    ]
+  },
+  {
+    code: 'FÓRMULA 02 · JABÓN CIRCULATORIO Y TONIFICANTE',
+    title: 'Jabón Auxiliar para Úlceras Varicosas y Regeneración Cutánea',
+    ingredients:
+      'Ingredientes: Jabón base neutro, caléndula (20–30 g), sábila (1 penca fresca), manzanilla (20–50 g), hojas de aguacate (10–15 hojas), acículas de romero (10–20 g), aceite de almendras (1 cda), aceite de oliva (1 cda), glicerina (1 cda) y agua (½ L).',
+    procedure: [
+      'Extracción acuosa: En ½ L de agua se hierven los tallos y acículas de romero junto con las hojas de aguacate; se deja enfriar y se filtra.',
+      'Fusión y emulsión: Se regresa el filtrado al fuego, se añade la ralladura de jabón, pulpa de sábila, extractos de caléndula y manzanilla, más los aceites y glicerina.',
+      'Moldeado: Se mezcla continuamente hasta lograr consistencia homogénea y se pasa a moldes. Acción microbicida, fungicida, antiinflamatoria, cicatrizante y tonificante.'
+    ]
+  },
+  {
+    code: 'FÓRMULA 03 · UNGÜENTO RUBEFACIENTE',
+    title: 'Bálsamo Analgésico para Dolor Muscular, Articular y Várices',
+    ingredients:
+      'Ingredientes: Salicilato de metilo, sales de alcanfor, vehículos emolientes y extractos herbales calmantes.',
+    procedure: [
+      'Solubilización activa: Se mezcla el salicilato de metilo con las sales de alcanfor agitando hasta su completa disolución.',
+      'Homogeneización: Se incorporan gradualmente los excipientes base mezclando de forma constante hasta obtener una textura uniforme.',
+      'Aplicación dirigida: Auxiliar en dolor muscular, artritis, hombros, rodillas, nervio ciático, golpes y moretones por su efecto rubefaciente. En várices con ardor o comezón, aplicar suavemente de abajo hacia arriba.'
+    ]
+  },
+  {
+    code: 'FÓRMULA 04 · GEL BOTÁNICO PROTECTOR',
+    title: 'Gel Repelente, Acaricida y Parasiticida Capilar',
+    ingredients:
+      'Ingredientes: Gel base neutro (1 L o 1 kg) y tintura botánica concentrada (400 ml) macerada de floripondio, conguera, paraíso, higuerilla y ruda.',
+    procedure: [
+      'Estandarización de tintura: Se emplean 400 ml de extracto hidroalcohólico rico en alcaloides y terpenos vegetales de acción defensiva.',
+      'Incorporación en frío: Se mezcla el gel base con la tintura botánica en proporción 1:0.4 agitando hasta lograr un gel cristalino y homogéneo.',
+      'Uso tópico y capilar: Funciona como repelente, parasiticida aplicable en cuero cabelludo y auxiliar calmante superficial.'
+    ]
+  },
+  {
+    code: 'FÓRMULA 05 · LÍNEA CAPILAR Y EMULSIONES',
+    title: 'Shampoos Botánicos y Cremas Hidratantes (Formulación Base)',
+    ingredients:
+      'Ingredientes: Base limpiadora suave libre de sulfatos agresivos (shampoos) o fase oleosa con aceite de oliva, almendras dulces y glicerina (cremas), enriquecidas con infusiones y tinturas de romero, ortiga, manzanilla, caléndula y sábila.',
+    procedure: [
+      'Fase acuosa herbal: Se prepara una infusión o decocción controlada de las plantas seleccionadas para preservar flavonoides y ácidos fenólicos.',
+      'Emulsión y ajuste: Se integra la fase herbal a la base limpia del shampoo o crema a temperatura controlada para evitar la degradación térmica de los activos.',
+      'Estabilización: Se homogeneiza hasta lograr la viscosidad ideal para la nutrición folicular y la hidratación dérmica diaria.'
+    ]
+  }
+];
+
+const SCIENTIFIC_PILLARS = [
+  {
+    tag: 'FITOQUÍMICA Y FARMACOGNOSIA',
+    title: '¿Por qué funcionan los activos vegetales?',
+    points: [
+      'La fitoquímica estudia los componentes biológicos de las plantas con importancia medicinal, mientras que la farmacognosia analiza los metabolitos químicos responsables de su actividad.',
+      'Los metabolitos son moléculas esenciales generadas durante el metabolismo vegetal para la estructura celular, adaptación y defensa natural de la planta, las cuales aprovecha nuestra piel al aplicarse tópicamente.'
+    ]
+  },
+  {
+    tag: 'METABOLITOS SECUNDARIOS ACTIVOS',
+    title: 'Acción biológica en piel y cabello',
+    points: [
+      'Flavonoides y Ácidos Fenólicos: Aportan pigmentación, protegen las células frente a la radiación UV y ejercen una barrera natural contra hongos y bacterias.',
+      'Taninos: Reducen la proliferación de microorganismos micro y macroscópicos, brindando efecto astringente, tonificante y cicatrizante en piel irritada.',
+      'Terpenos y Terpenoides: Proveen el aroma botánico natural y actúan como agentes protectores y calmantes frente a agresiones externas.',
+      'Alcaloides vegetales: Compuestos orgánicos nitrogenados que confieren actividad defensiva, repelente y parasiticida en formulaciones especializadas.'
+    ]
+  },
+  {
+    tag: 'CALIDAD Y NORMATIVA',
+    title: 'Respaldo de Farmacopea y control de proceso',
+    points: [
+      'Nuestras formulaciones toman como referencia los principios de la Farmacopea Herbolaria y los lineamientos regulatorios de COFEPRIS para el aprovechamiento seguro de derivados de plantas medicinales.',
+      'Al trabajar con decocciones, tinturas y vehículos nobles (glicerina, aceite de oliva y almendras dulces), se conserva la integridad de los metabolitos sin rellenos agresivos.'
+    ]
+  }
+];
 
 export default function App() {
   const [products, setProducts] = useState([]);
@@ -47,7 +137,7 @@ export default function App() {
       return true;
     }
   });
-  const [authMode, setAuthMode] = useState('register'); // 'register' | 'login'
+  const [authMode, setAuthMode] = useState('register');
   const [authForm, setAuthForm] = useState({
     fullName: '',
     phone: '',
@@ -84,24 +174,26 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [orderSuccess, setOrderSuccess] = useState('');
 
-  // Sincronizar sesión si Supabase Auth está disponible
   useEffect(() => {
     if (!supabase?.auth) return;
-    supabase.auth.getSession().then(({ data }) => {
-      const u = data?.session?.user;
-      if (u?.email) {
-        const meta = u.user_metadata || {};
-        const profile = {
-          id: u.id,
-          email: u.email,
-          fullName: meta.full_name || customer?.fullName || u.email.split('@')[0],
-          phone: meta.phone || customer?.phone || '',
-          address: meta.address || customer?.address || ''
-        };
-        setCustomer(profile);
-        localStorage.setItem('carstore-customer', JSON.stringify(profile));
-      }
-    }).catch(() => {});
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        const u = data?.session?.user;
+        if (u?.email) {
+          const meta = u.user_metadata || {};
+          const profile = {
+            id: u.id,
+            email: u.email,
+            fullName: meta.full_name || customer?.fullName || u.email.split('@')[0],
+            phone: meta.phone || customer?.phone || '',
+            address: meta.address || customer?.address || ''
+          };
+          setCustomer(profile);
+          localStorage.setItem('carstore-customer', JSON.stringify(profile));
+        }
+      })
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -124,20 +216,27 @@ export default function App() {
               Number.isFinite(Number(product.price)) &&
               Number(product.price) >= 0
           )
-          .map(product => ({
-            ...product,
-            price: Number(product.price),
-            category:
-              typeof product.category === 'string' && product.category.trim()
-                ? product.category
-                : 'Sin categoría',
-            description:
+          .map(product => {
+            const rawDesc =
               typeof product.description === 'string' && product.description.trim()
-                ? product.description
-                : 'Cuida tu cuerpo',
-            unit: typeof product.unit === 'string' ? product.unit : 'pieza',
-            image_url: typeof product.image_url === 'string' ? product.image_url : ''
-          }));
+                ? product.description.trim()
+                : 'Extractos botánicos naturales, aceites vegetales y glicerina.';
+            const cleanIngredients = /^ingredientes:/i.test(rawDesc)
+              ? rawDesc
+              : `Ingredientes: ${rawDesc}`;
+
+            return {
+              ...product,
+              price: Number(product.price),
+              category:
+                typeof product.category === 'string' && product.category.trim()
+                  ? product.category
+                  : 'Sin categoría',
+              description: cleanIngredients,
+              unit: typeof product.unit === 'string' ? product.unit : 'pieza',
+              image_url: typeof product.image_url === 'string' ? product.image_url : ''
+            };
+          });
         setProducts(validProducts);
         setDemo(Boolean(result.demo));
         setError(result.error?.message || (result.error ? String(result.error) : ''));
@@ -262,7 +361,6 @@ export default function App() {
         }
       }
 
-      // Respaldo local si Supabase Auth aún no está activo
       const profile = {
         id: email,
         email,
@@ -339,8 +437,6 @@ export default function App() {
           }}
         >
           <span className="brand-mark">
-            {/* Cuando subas tu logo en public/logo.png, descomenta la siguiente línea y borra <Leaf /> */}
-            {/* <img src="/logo.png" alt="Logo CAR STORE" className="brand-logo-img" /> */}
             <Leaf size={19} />
           </span>
           <span>
@@ -370,6 +466,13 @@ export default function App() {
             onClick={() => goToTab('procesos')}
           >
             Procesos
+          </button>
+          <button
+            type="button"
+            className={activeTab === 'respaldo' ? 'nav-tab active-tab' : 'nav-tab'}
+            onClick={() => goToTab('respaldo')}
+          >
+            Respaldo Científico
           </button>
           <button
             type="button"
@@ -432,7 +535,7 @@ export default function App() {
                     Comprar ahora <ArrowRight size={17} />
                   </button>
                   <button type="button" className="secondary-link" onClick={() => goToTab('procesos')}>
-                    Procesos de elaboración
+                    Fórmulas y procesos
                   </button>
                 </div>
                 <div className="hero-note">
@@ -443,7 +546,6 @@ export default function App() {
               <div className="hero-art" aria-label="Jardín botánico animado con lavanda, abejas y brisa">
                 <div className="art-circle"></div>
 
-                {/* Detalle de viento / brisa */}
                 <svg className="wind-lines" viewBox="0 0 360 220" fill="none" aria-hidden="true">
                   <path
                     className="wind-path wind-path-1"
@@ -459,7 +561,6 @@ export default function App() {
                   />
                 </svg>
 
-                {/* Ilustración del jardín botánico animado */}
                 <svg className="botanical-garden-svg" viewBox="0 0 340 280" fill="none" aria-hidden="true">
                   <ellipse cx="170" cy="242" rx="126" ry="20" fill="#132944" fillOpacity="0.12" />
                   <path
@@ -467,7 +568,6 @@ export default function App() {
                     fill="#132944"
                   />
 
-                  {/* Planta 1: Lavanda animada */}
                   <g className="sway-lavender">
                     <path d="M128 226 C104 202, 92 184, 86 164 C104 176, 118 196, 130 224" fill="#2f5d46" />
                     <path d="M132 226 C122 196, 118 176, 118 154 C130 172, 135 194, 134 226" fill="#3c7357" />
@@ -504,7 +604,6 @@ export default function App() {
                     </g>
                   </g>
 
-                  {/* Planta 2: Planta botánica floral / manzanilla */}
                   <g className="sway-chamomile">
                     <path d="M214 228 C196 208, 186 194, 180 178 C196 186, 206 202, 215 226" fill="#2f5d46" />
                     <path d="M218 228 C236 210, 248 196, 256 180 C240 188, 228 204, 218 226" fill="#3c7357" />
@@ -545,7 +644,6 @@ export default function App() {
                     <circle cx="259" cy="155" r="2.3" fill="#d99b26" />
                   </g>
 
-                  {/* Abeja 1 */}
                   <g className="bee-flight-one">
                     <g transform="translate(168 68)">
                       <ellipse className="bee-wing" cx="-2" cy="-6" rx="5" ry="2.6" fill="#ffffff" fillOpacity="0.82" />
@@ -556,7 +654,6 @@ export default function App() {
                     </g>
                   </g>
 
-                  {/* Abeja 2 */}
                   <g className="bee-flight-two">
                     <g transform="translate(254 88)">
                       <ellipse className="bee-wing" cx="-2" cy="-5" rx="4.2" ry="2.2" fill="#ffffff" fillOpacity="0.82" />
@@ -583,19 +680,24 @@ export default function App() {
 
             <section className="bottom-banner">
               <div>
-                <span className="eyebrow">ELABORACIÓN BOTÁNICA</span>
+                <span className="eyebrow">FITOQUÍMICA Y FORMULACIÓN</span>
                 <h2>
-                  Conoce nuestros procesos de elaboración
+                  Conoce nuestras fórmulas herbales tecnificadas
                   <br />
-                  <em>y cada detalle detrás de tu fórmula.</em>
+                  <em>y el respaldo científico detrás de cada activo.</em>
                 </h2>
-                <button
-                  type="button"
-                  className="primary-link banner-cta"
-                  onClick={() => goToTab('procesos')}
-                >
-                  Ver procesos de elaboración <ArrowRight size={17} />
-                </button>
+                <div className="hero-actions banner-cta">
+                  <button type="button" className="primary-link" onClick={() => goToTab('procesos')}>
+                    Ver procesos <ArrowRight size={17} />
+                  </button>
+                  <button
+                    type="button"
+                    className="secondary-link banner-secondary"
+                    onClick={() => goToTab('respaldo')}
+                  >
+                    Por qué son efectivos
+                  </button>
+                </div>
               </div>
               <span className="banner-symbol">
                 <Leaf size={56} strokeWidth={1.2} />
@@ -610,7 +712,7 @@ export default function App() {
               <div>
                 <span className="eyebrow">NUESTRO CATÁLOGO</span>
                 <h2>Elige tu ritual natural.</h2>
-                <p>Productos herbales seleccionados para nutrir tu cabello y cuidar tu piel.</p>
+                <p>Cada ficha muestra los ingredientes activos utilizados en su formulación.</p>
               </div>
               <div className="catalog-count">
                 {products.length.toString().padStart(2, '0')} <span>productos</span>
@@ -636,15 +738,14 @@ export default function App() {
                   aria-label="Buscar productos"
                   value={search}
                   onChange={e => setSearch(e.target.value)}
-                  placeholder="Buscar jabón, shampoo..."
+                  placeholder="Buscar por nombre o ingrediente..."
                 />
               </label>
             </div>
 
             {demo && (
               <div className="notice">
-                Estás viendo productos de demostración. Conecta Supabase para mostrar el inventario real
-                de CAR STORE.
+                Estás viendo productos de demostración. Conecta Supabase para mostrar tu catálogo completo.
               </div>
             )}
             {error && (
@@ -672,26 +773,102 @@ export default function App() {
           <section className="story-section">
             <div className="story-hero-box">
               <span className="eyebrow">
-                <span className="eyebrow-line" /> PROCESOS DE ELABORACIÓN
+                <span className="eyebrow-line" /> FORMULACIÓN HERBAL TECNIFICADA
               </span>
               <h2>
-                Cómo elaboramos nuestros productos
+                Fórmulas y procedimientos
                 <br />
-                <em>paso a paso.</em>
+                <em>de elaboración artesanal.</em>
               </h2>
-              <p className="draft-note">
-                [Espacio reservado para tu descripción: aquí redactarás mañana la historia y el
-                detalle exacto de cómo se hacen los procesos de elaboración de CAR STORE.]
+              <p>
+                Cada lote se prepara mediante decocciones extractivas, tinturas maceradas y
+                emulsiones controladas para conservar íntegros los metabolitos de cada planta.
               </p>
+            </div>
+
+            <div className="tech-grid">
+              {TECHNICAL_PROCESSES.map(item => (
+                <article className="tech-card" key={item.code}>
+                  <div className="tech-card-head">
+                    <span className="eyebrow">{item.code}</span>
+                    <FlaskConical size={18} />
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p className="tech-ingredients">{item.ingredients}</p>
+                  <ol className="tech-steps">
+                    {item.procedure.map((step, index) => (
+                      <li key={index}>{step}</li>
+                    ))}
+                  </ol>
+                </article>
+              ))}
             </div>
 
             <div className="bottom-banner story-cta-box">
               <div>
-                <span className="eyebrow">TIENDA EN LÍNEA</span>
+                <span className="eyebrow">FUNDAMENTO FITOQUÍMICO</span>
                 <h2>
-                  ¿Listo para elegir tu producto?
+                  ¿Quieres conocer por qué funcionan?
                   <br />
-                  <em>Explora el catálogo disponible.</em>
+                  <em>Revisa el respaldo de nuestros metabolitos activos.</em>
+                </h2>
+                <button
+                  type="button"
+                  className="primary-link banner-cta"
+                  onClick={() => goToTab('respaldo')}
+                >
+                  Ver respaldo científico <ArrowRight size={17} />
+                </button>
+              </div>
+              <span className="banner-symbol">
+                <Sprout size={56} strokeWidth={1.2} />
+              </span>
+            </div>
+          </section>
+        )}
+
+        {activeTab === 'respaldo' && (
+          <section className="story-section">
+            <div className="story-hero-box">
+              <span className="eyebrow">
+                <span className="eyebrow-line" /> FITOQUÍMICA · FARMACOGNOSIA · FARMACOPEA
+              </span>
+              <h2>
+                ¿Por qué son realmente efectivos
+                <br />
+                <em>nuestros productos herbales?</em>
+              </h2>
+              <p>
+                La eficacia de CAR STORE se sustenta en la fitoquímica y la farmacognosia: el
+                aprovechamiento directo de los metabolitos secundarios que las plantas sintetizan
+                para su propia defensa, protección solar y regeneración celular.
+              </p>
+            </div>
+
+            <div className="tech-grid">
+              {SCIENTIFIC_PILLARS.map(pillar => (
+                <article className="tech-card" key={pillar.tag}>
+                  <div className="tech-card-head">
+                    <span className="eyebrow">{pillar.tag}</span>
+                    <ShieldCheck size={18} />
+                  </div>
+                  <h3>{pillar.title}</h3>
+                  <ul className="science-list">
+                    {pillar.points.map((point, idx) => (
+                      <li key={idx}>{point}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+
+            <div className="bottom-banner story-cta-box">
+              <div>
+                <span className="eyebrow">CUIDADO PERSONAL CONSCIENTE</span>
+                <h2>
+                  Explora las fórmulas disponibles
+                  <br />
+                  <em>con sus ingredientes detallados.</em>
                 </h2>
                 <button
                   type="button"
@@ -720,8 +897,8 @@ export default function App() {
                 <em>directo en tu puerta.</em>
               </h2>
               <p>
-                Preparamos cada pedido con cuidado para proteger la integridad de tus fórmulas
-                herbales durante el trayecto.
+                Preparamos y empacamos cada pedido protegiendo la estabilidad de sus extractos y
+                aceites naturales durante todo el trayecto.
               </p>
               <button
                 type="button"
@@ -756,7 +933,6 @@ export default function App() {
         <small>© {new Date().getFullYear()} CAR STORE. Todos los derechos reservados.</small>
       </footer>
 
-      {/* Modal de Registro / Inicio de Sesión al iniciar o al comprar */}
       {authModalOpen && (
         <div
           className="modal-backdrop"
@@ -884,7 +1060,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Carrito lateral */}
       {cartOpen && (
         <div
           className="drawer-backdrop"
@@ -996,4 +1171,71 @@ export default function App() {
       )}
     </div>
   );
+}
+2. Agrega estos estilos al final de src\styles\styles.css
+Pega este bloque justo antes de @media (max-width: 800px) (o al final del archivo src\styles\styles.css) para que las tarjetas de Procesos y Respaldo Científico se vean ordenadas y con la misma estética:
+
+CSS
+/* Tarjetas de fórmulas tecnificadas y respaldo científico */
+.tech-grid {
+  display: grid;
+  gap: 20px;
+  margin-top: 26px;
+}
+
+.tech-card {
+  background: var(--beige-card);
+  border: 1px solid var(--beige-border);
+  border-top: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: 26px 28px;
+  box-shadow: 0 10px 26px rgba(19, 41, 68, 0.05);
+}
+
+.tech-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--wine);
+}
+
+.tech-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 10px 0 12px;
+}
+
+.tech-ingredients {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--wine);
+  background: var(--beige-bg);
+  border-left: 3px solid var(--wine);
+  padding: 11px 14px;
+  border-radius: 6px;
+  margin: 0 0 14px;
+  font-weight: 500;
+}
+
+.tech-steps,
+.science-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.banner-secondary {
+  border-color: rgba(246, 242, 234, 0.75);
+  color: var(--beige-bg);
+}
+
+.banner-secondary:hover {
+  background: var(--beige-bg);
+  color: var(--navy);
 }
