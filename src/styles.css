@@ -96,16 +96,29 @@ footer {
 }
 
 .brand-mark {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: var(--navy);
-  border: 1px solid var(--wine);
+  background: #ffffff;
+  border: 1.5px solid rgba(19, 41, 68, 0.22);
+  box-shadow: 0 4px 12px rgba(19, 41, 68, 0.1);
   display: grid;
   place-items: center;
-  color: var(--beige-bg);
+  color: var(--navy);
   overflow: hidden;
+  padding: 3px;
   flex-shrink: 0;
+}
+
+.brand-mark-compact {
+  padding: 2px;
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .brand small {
@@ -473,32 +486,6 @@ footer {
   to { transform: scaleY(0.35); }
 }
 
-.art-sticker {
-  position: absolute;
-  z-index: 3;
-  right: 8%;
-  top: 18px;
-  background: var(--wine);
-  color: var(--beige-bg);
-  border: 2px solid var(--beige-bg);
-  border-radius: 50%;
-  width: 80px;
-  height: 80px;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  font-size: 8px;
-  line-height: 1.45;
-  letter-spacing: 1px;
-  transform: rotate(10deg);
-  box-shadow: 0 10px 25px rgba(110, 29, 43, 0.28);
-}
-
-.art-sticker strong {
-  font-size: 7px;
-  color: #f4dce0;
-}
-
 .art-leaf {
   position: absolute;
   z-index: 3;
@@ -640,6 +627,8 @@ footer {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .image-placeholder {
@@ -846,9 +835,216 @@ footer {
   margin: 0;
 }
 
+.chem-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.chem-metric-item {
+  background: var(--beige-bg);
+  border: 1px solid var(--beige-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 3px;
+}
+
+.chem-metric-item strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--wine);
+  line-height: 1.1;
+}
+
+.chem-metric-item span {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
 .story-cta-box {
   margin-left: 0;
   margin-right: 0;
+}
+
+/* Animación química en Respaldo Científico */
+.chem-lab-panel {
+  margin-top: 24px;
+  background: var(--beige-card);
+  border: 1px solid var(--beige-border);
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-shadow: 0 10px 26px rgba(19, 41, 68, 0.06);
+}
+
+.chem-lab-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.chem-lab-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 6px 0 0;
+}
+
+.chem-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chem-pill {
+  border: 1px solid rgba(19, 41, 68, 0.2);
+  background: var(--beige-bg);
+  color: var(--navy);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.chem-pill:hover {
+  border-color: var(--wine);
+  color: var(--wine);
+}
+
+.chem-pill.active {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--beige-bg);
+}
+
+.chem-stage {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.chem-svg {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--beige-border);
+  background: #fbf9f5;
+}
+
+.chem-ring-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chemRingRotate 14s linear infinite;
+}
+
+.chem-pathway {
+  stroke-dashoffset: 0;
+  animation: chemDashFlow 2.6s linear infinite;
+}
+
+.chem-particle {
+  animation: chemTravelWave 3.2s ease-in-out infinite;
+}
+
+.chem-particle.p2 {
+  animation-delay: -1.05s;
+}
+
+.chem-particle.p3 {
+  animation-delay: -2.1s;
+}
+
+.chem-pulse-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chemNodePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes chemRingRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes chemDashFlow {
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes chemTravelWave {
+  0% {
+    transform: translate(0px, 0px);
+    opacity: 0.2;
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(105px, -16px);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(165px, 14px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(212px, 0px);
+    opacity: 0;
+  }
+}
+
+@keyframes chemNodePulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.95;
+  }
+}
+
+.chem-readout {
+  background: var(--beige-bg);
+  border: 1px solid var(--beige-border);
+  border-left: 4px solid var(--wine);
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.chem-formula-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--wine);
+}
+
+.chem-readout h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  margin: 0;
+  color: var(--navy);
+}
+
+.chem-readout p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.chem-readout small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--navy);
 }
 
 /* Banner fotográfico de estudiantes en Procesos */
@@ -1208,11 +1404,6 @@ footer > small {
   font-size: 18px;
 }
 
-.footer-brand .brand-mark {
-  width: 30px;
-  height: 30px;
-}
-
 /* Carrito lateral */
 .drawer-backdrop {
   position: fixed;
@@ -1446,11 +1637,6 @@ footer > small {
     gap: 8px;
   }
 
-  .brand-mark {
-    width: 32px;
-    height: 32px;
-  }
-
   .desktop-nav {
     order: 3;
     width: 100%;
@@ -1507,14 +1693,6 @@ footer > small {
     height: 230px;
   }
 
-  .art-sticker {
-    right: 2%;
-    top: 8px;
-    width: 68px;
-    height: 68px;
-    font-size: 7px;
-  }
-
   .art-leaf {
     left: 3%;
     bottom: 8px;
@@ -1527,6 +1705,18 @@ footer > small {
 
   .story-hero-box {
     padding: 24px 20px;
+  }
+
+  .chem-metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chem-lab-panel {
+    padding: 18px 16px;
+  }
+
+  .chem-stage {
+    grid-template-columns: 1fr;
   }
 
   .students-hero-banner,

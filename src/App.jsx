@@ -25,6 +25,7 @@ import { supabase } from './lib/supabase.js';
 const money = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
 
 const STUDENTS_HERO_IMAGE = '/estudiantes-procesos.jpg';
+const TOP_LOGO_IMAGE = '/logo-car-store.png';
 
 const TECHNICAL_PROCESSES = [
   {
@@ -94,6 +95,37 @@ const TECHNICAL_PROCESSES = [
   }
 ];
 
+const METABOLITE_ANIMATIONS = [
+  {
+    id: 'flavonoides',
+    label: 'Flavonoides y Fenoles',
+    formula: 'C₁₅H₁₀O₂ · Núcleo aromático polifenólico',
+    role: 'Aportan pigmentación, protegen células frente a radiación UV y forman barrera natural contra hongos y bacterias.',
+    target: 'Piel y folículo · SKU 2581–2596'
+  },
+  {
+    id: 'taninos',
+    label: 'Taninos',
+    formula: 'Polifenoles astringentes · Enlace proteico',
+    role: 'Reducen la proliferación micro y macroscópica con efecto astringente, tonificante y cicatrizante.',
+    target: 'Barrera cutánea · Fórmulas 01 y 02'
+  },
+  {
+    id: 'terpenos',
+    label: 'Terpenos y Terpenoides',
+    formula: '(C₅H₈)ₙ · Unidades isoprénicas',
+    role: 'Proveen aroma botánico natural y actúan como agentes protectores y calmantes ante agentes externos.',
+    target: 'Cuidado del pelo e hidratación · SKU 2581–2596'
+  },
+  {
+    id: 'alcaloides',
+    label: 'Alcaloides Vegetales',
+    formula: 'Compuestos orgánicos nitrogenados',
+    role: 'Ejercen actividad defensiva, repelente y parasiticida en extractos botánicos concentrados.',
+    target: 'Protección tópica · Fórmula 04'
+  }
+];
+
 const SCIENTIFIC_PILLARS = [
   {
     tag: 'FITOQUÍMICA Y FARMACOGNOSIA',
@@ -123,6 +155,28 @@ const SCIENTIFIC_PILLARS = [
   }
 ];
 
+function BrandLogoMark({ size = 40, compact = false }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  return (
+    <span
+      className={compact ? 'brand-mark brand-mark-compact' : 'brand-mark'}
+      style={{ width: `${size}px`, height: `${size}px` }}
+    >
+      {!imgFailed ? (
+        <img
+          src={TOP_LOGO_IMAGE}
+          alt="Logo CAR STORE"
+          className="brand-logo-img"
+          onError={() => setImgFailed(true)}
+        />
+      ) : (
+        <Leaf size={Math.max(15, Math.round(size * 0.45))} />
+      )}
+    </span>
+  );
+}
+
 export default function App() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -133,6 +187,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('inicio');
   const [storageWarning, setStorageWarning] = useState('');
   const [openProcessCode, setOpenProcessCode] = useState(null);
+  const [activeMetabolite, setActiveMetabolite] = useState(METABOLITE_ANIMATIONS[0]);
 
   const [customer, setCustomer] = useState(() => {
     try {
@@ -285,6 +340,14 @@ export default function App() {
   );
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
   const total = cart.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
+
+  const catalogMetrics = useMemo(() => {
+    const totalItems = products.length || 16;
+    const distinctCategories = Math.max(categories.length - 1, 3);
+    const totalFormulas = TECHNICAL_PROCESSES.length;
+    const activeFamilies = METABOLITE_ANIMATIONS.length;
+    return { totalItems, distinctCategories, totalFormulas, activeFamilies };
+  }, [products.length, categories.length]);
 
   function goToTab(tab) {
     setActiveTab(tab);
@@ -449,9 +512,7 @@ export default function App() {
             goToTab('inicio');
           }}
         >
-          <span className="brand-mark">
-            <Leaf size={19} />
-          </span>
+          <BrandLogoMark size={42} />
           <span>
             CAR STORE<span className="brand-dot">.</span>
             <small>BOTÁNICA & CUIDADO PERSONAL</small>
@@ -678,13 +739,6 @@ export default function App() {
                   </g>
                 </svg>
 
-                <div className="art-sticker">
-                  100%
-                  <br />
-                  ORIGEN
-                  <br />
-                  <strong>HERBAL</strong>
-                </div>
                 <div className="art-leaf">
                   <Sparkles size={26} strokeWidth={1.5} />
                 </div>
@@ -893,6 +947,135 @@ export default function App() {
                 aprovechamiento directo de los metabolitos secundarios que las plantas sintetizan
                 para su propia defensa, protección solar y regeneración celular.
               </p>
+
+              <div className="chem-metrics-strip">
+                <div className="chem-metric-item">
+                  <strong>{catalogMetrics.totalItems}</strong>
+                  <span>Productos SKU 2581–2596</span>
+                </div>
+                <div className="chem-metric-item">
+                  <strong>{catalogMetrics.distinctCategories}</strong>
+                  <span>Líneas de cuidado</span>
+                </div>
+                <div className="chem-metric-item">
+                  <strong>{catalogMetrics.totalFormulas}</strong>
+                  <span>Fórmulas documentadas</span>
+                </div>
+                <div className="chem-metric-item">
+                  <strong>{catalogMetrics.activeFamilies}</strong>
+                  <span>Grupos de metabolitos</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="chem-lab-panel" aria-label="Animación química de metabolitos secundarios">
+              <div className="chem-lab-header">
+                <div>
+                  <span className="eyebrow">SIMULACIÓN MOLECULAR · METABOLITOS SECUNDARIOS</span>
+                  <h3>Difusión y acción de compuestos bioactivos</h3>
+                </div>
+                <div className="chem-selector" role="tablist" aria-label="Seleccionar metabolito">
+                  {METABOLITE_ANIMATIONS.map(item => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={activeMetabolite.id === item.id ? 'chem-pill active' : 'chem-pill'}
+                      onClick={() => setActiveMetabolite(item)}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="chem-stage">
+                <svg
+                  className="chem-svg"
+                  viewBox="0 0 420 210"
+                  role="img"
+                  aria-label={`Animación química de ${activeMetabolite.label}`}
+                >
+                  <defs>
+                    <pattern id="chemGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <path
+                        d="M 24 0 L 0 0 0 24"
+                        fill="none"
+                        stroke="rgba(19, 41, 68, 0.06)"
+                        strokeWidth="1"
+                      />
+                    </pattern>
+                  </defs>
+                  <rect width="420" height="210" rx="10" fill="url(#chemGrid)" />
+
+                  <path
+                    className="chem-pathway"
+                    d="M 115 105 C 185 65, 245 145, 325 105"
+                    fill="none"
+                    stroke="#6e1d2b"
+                    strokeWidth="2"
+                    strokeDasharray="6 6"
+                  />
+
+                  <g className="chem-ring-spin" transform="translate(115, 105)">
+                    <polygon
+                      points="0,-42 36,-21 36,21 0,42 -36,21 -36,-21"
+                      fill="rgba(19, 41, 68, 0.05)"
+                      stroke="#132944"
+                      strokeWidth="2.4"
+                    />
+                    <circle
+                      cx="0"
+                      cy="0"
+                      r="24"
+                      fill="none"
+                      stroke="#6e1d2b"
+                      strokeWidth="1.6"
+                      strokeDasharray="12 8"
+                    />
+                    <circle cx="36" cy="-21" r="5" fill="#6e1d2b" />
+                    <circle cx="-36" cy="21" r="5" fill="#132944" />
+                    <circle cx="0" cy="-42" r="4" fill="#2f5d46" />
+                    <circle cx="0" cy="42" r="4" fill="#d99b26" />
+                  </g>
+
+                  <circle className="chem-particle p1" cx="115" cy="105" r="5.5" fill="#6e1d2b" />
+                  <circle className="chem-particle p2" cx="115" cy="105" r="4.5" fill="#2f5d46" />
+                  <circle className="chem-particle p3" cx="115" cy="105" r="4.5" fill="#132944" />
+
+                  <g transform="translate(322, 42)">
+                    <rect
+                      x="0"
+                      y="0"
+                      width="74"
+                      height="126"
+                      rx="12"
+                      fill="rgba(19, 41, 68, 0.07)"
+                      stroke="#132944"
+                      strokeWidth="1.8"
+                    />
+                    <text x="37" y="26" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#132944">
+                      PIEL /
+                    </text>
+                    <text x="37" y="39" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#132944">
+                      FOLÍCULO
+                    </text>
+                    <circle className="chem-pulse-node" cx="37" cy="68" r="10" fill="rgba(110, 29, 43, 0.18)" />
+                    <circle cx="37" cy="68" r="5" fill="#6e1d2b" />
+                    <text x="37" y="102" textAnchor="middle" fontSize="8.5" fill="#4b5d73">
+                      Bioactividad
+                    </text>
+                  </g>
+                </svg>
+
+                <div className="chem-readout">
+                  <span className="chem-formula-tag">{activeMetabolite.formula}</span>
+                  <h4>{activeMetabolite.label}</h4>
+                  <p>{activeMetabolite.role}</p>
+                  <small>
+                    <strong>Aplicación:</strong> {activeMetabolite.target}
+                  </small>
+                </div>
+              </div>
             </div>
 
             <div className="tech-grid">
@@ -971,9 +1154,7 @@ export default function App() {
             goToTab('inicio');
           }}
         >
-          <span className="brand-mark">
-            <Leaf size={17} />
-          </span>
+          <BrandLogoMark size={34} compact />
           <span>
             CAR STORE<span className="brand-dot">.</span>
             <small>BOTÁNICA & CUIDADO PERSONAL</small>
