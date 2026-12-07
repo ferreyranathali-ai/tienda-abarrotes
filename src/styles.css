@@ -67,10 +67,11 @@ footer {
   max-width: 100%;
 }
 
-/* Barra superior 100% estática en el flujo normal de la página */
+/* Barra superior siempre visible arriba al bajar */
 .topbar {
-  position: static;
-  z-index: auto;
+  position: sticky;
+  top: 0;
+  z-index: 20;
   min-height: 86px;
   padding: 10px 8.2%;
   display: flex;
@@ -79,6 +80,7 @@ footer {
   gap: 14px;
   border-bottom: 1px solid var(--beige-border);
   background: #f6f2ea;
+  box-shadow: 0 4px 16px rgba(19, 41, 68, 0.08);
 }
 
 .brand {
