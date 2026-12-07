@@ -99,30 +99,34 @@ const METABOLITE_ANIMATIONS = [
   {
     id: 'flavonoides',
     label: 'Flavonoides y Fenoles',
-    formula: 'C₁₅H₁₀O₂ · Núcleo aromático polifenólico',
+    formula: 'C₁₅H₁₀O₂ · Anillo fenólico (-OH)',
+    groupTag: '-OH',
     role: 'Aportan pigmentación, protegen células frente a radiación UV y forman barrera natural contra hongos y bacterias.',
-    target: 'Piel y folículo · SKU 2581–2596'
+    application: 'Defensa UV y barrera antimicrobiana en piel y cabello'
   },
   {
     id: 'taninos',
     label: 'Taninos',
-    formula: 'Polifenoles astringentes · Enlace proteico',
-    role: 'Reducen la proliferación micro y macroscópica con efecto astringente, tonificante y cicatrizante.',
-    target: 'Barrera cutánea · Fórmulas 01 y 02'
+    formula: 'Polifenoles astringentes',
+    groupTag: 'Polifenol',
+    role: 'Reducen la proliferación de microorganismos micro y macroscópicos con efecto astringente, tonificante y cicatrizante.',
+    application: 'Astringencia y tonificación en piel irritada'
   },
   {
     id: 'terpenos',
     label: 'Terpenos y Terpenoides',
-    formula: '(C₅H₈)ₙ · Unidades isoprénicas',
-    role: 'Proveen aroma botánico natural y actúan como agentes protectores y calmantes ante agentes externos.',
-    target: 'Cuidado del pelo e hidratación · SKU 2581–2596'
+    formula: '(C₅H₈)ₙ · Isoprenoides aromáticos',
+    groupTag: 'C₅H₈',
+    role: 'Proveen aroma botánico natural y actúan como agentes protectores y calmantes frente a agresiones externas.',
+    application: 'Aroma herbal y calma en cuidado capilar y dérmico'
   },
   {
     id: 'alcaloides',
     label: 'Alcaloides Vegetales',
-    formula: 'Compuestos orgánicos nitrogenados',
+    formula: 'Compuestos nitrogenados bioactivos',
+    groupTag: 'N-Bioactivo',
     role: 'Ejercen actividad defensiva, repelente y parasiticida en extractos botánicos concentrados.',
-    target: 'Protección tópica · Fórmula 04'
+    application: 'Protección y control tópico en fórmulas botánicas'
   }
 ];
 
@@ -155,7 +159,7 @@ const SCIENTIFIC_PILLARS = [
   }
 ];
 
-function BrandLogoMark({ size = 40, compact = false }) {
+function BrandLogoMark({ size = 42, compact = false }) {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
@@ -340,14 +344,6 @@ export default function App() {
   );
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
   const total = cart.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
-
-  const catalogMetrics = useMemo(() => {
-    const totalItems = products.length || 16;
-    const distinctCategories = Math.max(categories.length - 1, 3);
-    const totalFormulas = TECHNICAL_PROCESSES.length;
-    const activeFamilies = METABOLITE_ANIMATIONS.length;
-    return { totalItems, distinctCategories, totalFormulas, activeFamilies };
-  }, [products.length, categories.length]);
 
   function goToTab(tab) {
     setActiveTab(tab);
@@ -947,32 +943,13 @@ export default function App() {
                 aprovechamiento directo de los metabolitos secundarios que las plantas sintetizan
                 para su propia defensa, protección solar y regeneración celular.
               </p>
-
-              <div className="chem-metrics-strip">
-                <div className="chem-metric-item">
-                  <strong>{catalogMetrics.totalItems}</strong>
-                  <span>Productos SKU 2581–2596</span>
-                </div>
-                <div className="chem-metric-item">
-                  <strong>{catalogMetrics.distinctCategories}</strong>
-                  <span>Líneas de cuidado</span>
-                </div>
-                <div className="chem-metric-item">
-                  <strong>{catalogMetrics.totalFormulas}</strong>
-                  <span>Fórmulas documentadas</span>
-                </div>
-                <div className="chem-metric-item">
-                  <strong>{catalogMetrics.activeFamilies}</strong>
-                  <span>Grupos de metabolitos</span>
-                </div>
-              </div>
             </div>
 
-            <div className="chem-lab-panel" aria-label="Animación química de metabolitos secundarios">
+            <div className="chem-lab-panel" aria-label="Esquema químico de metabolitos secundarios">
               <div className="chem-lab-header">
                 <div>
-                  <span className="eyebrow">SIMULACIÓN MOLECULAR · METABOLITOS SECUNDARIOS</span>
-                  <h3>Difusión y acción de compuestos bioactivos</h3>
+                  <span className="eyebrow">ESTRUCTURA Y VÍA FITOQUÍMICA</span>
+                  <h3>{activeMetabolite.label}</h3>
                 </div>
                 <div className="chem-selector" role="tablist" aria-label="Seleccionar metabolito">
                   {METABOLITE_ANIMATIONS.map(item => (
@@ -991,78 +968,107 @@ export default function App() {
               <div className="chem-stage">
                 <svg
                   className="chem-svg"
-                  viewBox="0 0 420 210"
+                  viewBox="0 0 460 190"
                   role="img"
-                  aria-label={`Animación química de ${activeMetabolite.label}`}
+                  aria-label={`Diagrama químico de ${activeMetabolite.label}`}
                 >
-                  <defs>
-                    <pattern id="chemGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-                      <path
-                        d="M 24 0 L 0 0 0 24"
-                        fill="none"
-                        stroke="rgba(19, 41, 68, 0.06)"
-                        strokeWidth="1"
-                      />
-                    </pattern>
-                  </defs>
-                  <rect width="420" height="210" rx="10" fill="url(#chemGrid)" />
-
-                  <path
-                    className="chem-pathway"
-                    d="M 115 105 C 185 65, 245 145, 325 105"
-                    fill="none"
-                    stroke="#6e1d2b"
-                    strokeWidth="2"
-                    strokeDasharray="6 6"
-                  />
-
-                  <g className="chem-ring-spin" transform="translate(115, 105)">
-                    <polygon
-                      points="0,-42 36,-21 36,21 0,42 -36,21 -36,-21"
-                      fill="rgba(19, 41, 68, 0.05)"
-                      stroke="#132944"
-                      strokeWidth="2.4"
-                    />
-                    <circle
-                      cx="0"
-                      cy="0"
-                      r="24"
-                      fill="none"
-                      stroke="#6e1d2b"
-                      strokeWidth="1.6"
-                      strokeDasharray="12 8"
-                    />
-                    <circle cx="36" cy="-21" r="5" fill="#6e1d2b" />
-                    <circle cx="-36" cy="21" r="5" fill="#132944" />
-                    <circle cx="0" cy="-42" r="4" fill="#2f5d46" />
-                    <circle cx="0" cy="42" r="4" fill="#d99b26" />
-                  </g>
-
-                  <circle className="chem-particle p1" cx="115" cy="105" r="5.5" fill="#6e1d2b" />
-                  <circle className="chem-particle p2" cx="115" cy="105" r="4.5" fill="#2f5d46" />
-                  <circle className="chem-particle p3" cx="115" cy="105" r="4.5" fill="#132944" />
-
-                  <g transform="translate(322, 42)">
+                  {/* Paso 1: Planta / Extracto */}
+                  <g transform="translate(18, 42)">
                     <rect
                       x="0"
                       y="0"
-                      width="74"
-                      height="126"
-                      rx="12"
-                      fill="rgba(19, 41, 68, 0.07)"
+                      width="104"
+                      height="106"
+                      rx="10"
+                      fill="#ffffff"
                       stroke="#132944"
-                      strokeWidth="1.8"
+                      strokeWidth="1.4"
                     />
-                    <text x="37" y="26" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#132944">
-                      PIEL /
+                    <path d="M52 78 L52 34" stroke="#2f5d46" strokeWidth="2.4" strokeLinecap="round" />
+                    <path d="M52 54 C36 46, 30 34, 34 26 C44 28, 50 38, 52 54" fill="#3c7357" />
+                    <path d="M52 46 C68 38, 74 26, 70 18 C60 20, 54 30, 52 46" fill="#2f5d46" />
+                    <text x="52" y="93" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#132944">
+                      EXTRACTO HERBAL
                     </text>
-                    <text x="37" y="39" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#132944">
-                      FOLÍCULO
+                  </g>
+
+                  {/* Flecha 1 -> 2 */}
+                  <line
+                    className="chem-flow-line"
+                    x1="126"
+                    y1="95"
+                    x2="164"
+                    y2="95"
+                    stroke="#6e1d2b"
+                    strokeWidth="2"
+                    strokeDasharray="5 4"
+                  />
+                  <polygon points="164,91 172,95 164,99" fill="#6e1d2b" />
+
+                  {/* Paso 2: Anillo aromático / núcleo químico centrado */}
+                  <g transform="translate(230, 95)">
+                    <circle cx="0" cy="0" r="54" fill="#ffffff" stroke="rgba(19, 41, 68, 0.16)" strokeWidth="1.2" />
+                    <g className="chem-ring-spin">
+                      <polygon
+                        points="0,-32 27.7,-16 27.7,16 0,32 -27.7,16 -27.7,-16"
+                        fill="rgba(19, 41, 68, 0.04)"
+                        stroke="#132944"
+                        strokeWidth="2.2"
+                      />
+                      <circle
+                        cx="0"
+                        cy="0"
+                        r="18"
+                        fill="none"
+                        stroke="#6e1d2b"
+                        strokeWidth="1.4"
+                        strokeDasharray="8 6"
+                      />
+                      <circle cx="27.7" cy="-16" r="4" fill="#6e1d2b" />
+                      <circle cx="-27.7" cy="16" r="4" fill="#2f5d46" />
+                    </g>
+                    <text x="0" y="4" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#6e1d2b">
+                      {activeMetabolite.groupTag}
                     </text>
-                    <circle className="chem-pulse-node" cx="37" cy="68" r="10" fill="rgba(110, 29, 43, 0.18)" />
-                    <circle cx="37" cy="68" r="5" fill="#6e1d2b" />
-                    <text x="37" y="102" textAnchor="middle" fontSize="8.5" fill="#4b5d73">
-                      Bioactividad
+                    <text x="0" y="72" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#132944">
+                      NÚCLEO ACTIVO
+                    </text>
+                  </g>
+
+                  {/* Flecha 2 -> 3 */}
+                  <line
+                    className="chem-flow-line"
+                    x1="288"
+                    y1="95"
+                    x2="326"
+                    y2="95"
+                    stroke="#6e1d2b"
+                    strokeWidth="2"
+                    strokeDasharray="5 4"
+                  />
+                  <polygon points="326,91 334,95 326,99" fill="#6e1d2b" />
+
+                  {/* Paso 3: Acción tópica en piel / cabello */}
+                  <g transform="translate(338, 42)">
+                    <rect
+                      x="0"
+                      y="0"
+                      width="104"
+                      height="106"
+                      rx="10"
+                      fill="#ffffff"
+                      stroke="#132944"
+                      strokeWidth="1.4"
+                    />
+                    <path d="M18 46 Q52 34 86 46" stroke="#132944" strokeWidth="2" fill="none" />
+                    <path d="M18 58 Q52 46 86 58" stroke="#4b5d73" strokeWidth="1.5" fill="none" />
+                    <circle className="chem-pulse-node" cx="52" cy="46" r="7" fill="rgba(110, 29, 43, 0.22)" />
+                    <circle cx="52" cy="46" r="3.5" fill="#6e1d2b" />
+                    <text x="52" y="78" textAnchor="middle" fontSize="9" fontWeight="600" fill="#6e1d2b">
+                      ACCIÓN TÓPICA
+                    </text>
+                    <text x="52" y="93" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#132944">
+                      PIEL / CABELLO
                     </text>
                   </g>
                 </svg>
@@ -1072,7 +1078,7 @@ export default function App() {
                   <h4>{activeMetabolite.label}</h4>
                   <p>{activeMetabolite.role}</p>
                   <small>
-                    <strong>Aplicación:</strong> {activeMetabolite.target}
+                    <strong>Función:</strong> {activeMetabolite.application}
                   </small>
                 </div>
               </div>

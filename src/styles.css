@@ -835,41 +835,12 @@ footer {
   margin: 0;
 }
 
-.chem-metrics-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.chem-metric-item {
-  background: var(--beige-bg);
-  border: 1px solid var(--beige-border);
-  border-radius: 8px;
-  padding: 12px 14px;
-  display: grid;
-  gap: 3px;
-}
-
-.chem-metric-item strong {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  color: var(--wine);
-  line-height: 1.1;
-}
-
-.chem-metric-item span {
-  font-size: 11px;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
 .story-cta-box {
   margin-left: 0;
   margin-right: 0;
 }
 
-/* Animación química en Respaldo Científico */
+/* Esquema químico limpio en Respaldo Científico */
 .chem-lab-panel {
   margin-top: 24px;
   background: var(--beige-card);
@@ -936,36 +907,23 @@ footer {
   height: auto;
   border-radius: 10px;
   border: 1px solid var(--beige-border);
-  background: #fbf9f5;
+  background: var(--beige-bg);
 }
 
 .chem-ring-spin {
   transform-box: fill-box;
   transform-origin: center;
-  animation: chemRingRotate 14s linear infinite;
+  animation: chemRingRotate 18s linear infinite;
 }
 
-.chem-pathway {
-  stroke-dashoffset: 0;
-  animation: chemDashFlow 2.6s linear infinite;
-}
-
-.chem-particle {
-  animation: chemTravelWave 3.2s ease-in-out infinite;
-}
-
-.chem-particle.p2 {
-  animation-delay: -1.05s;
-}
-
-.chem-particle.p3 {
-  animation-delay: -2.1s;
+.chem-flow-line {
+  animation: chemDashFlow 2.2s linear infinite;
 }
 
 .chem-pulse-node {
   transform-box: fill-box;
   transform-origin: center;
-  animation: chemNodePulse 2.2s ease-in-out infinite;
+  animation: chemNodePulse 2.4s ease-in-out infinite;
 }
 
 @keyframes chemRingRotate {
@@ -974,39 +932,17 @@ footer {
 }
 
 @keyframes chemDashFlow {
-  to { stroke-dashoffset: -24; }
-}
-
-@keyframes chemTravelWave {
-  0% {
-    transform: translate(0px, 0px);
-    opacity: 0.2;
-  }
-  25% {
-    opacity: 1;
-  }
-  50% {
-    transform: translate(105px, -16px);
-    opacity: 1;
-  }
-  75% {
-    transform: translate(165px, 14px);
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate(212px, 0px);
-    opacity: 0;
-  }
+  to { stroke-dashoffset: -18; }
 }
 
 @keyframes chemNodePulse {
   0%, 100% {
-    transform: scale(0.9);
-    opacity: 0.55;
+    transform: scale(0.95);
+    opacity: 0.5;
   }
   50% {
     transform: scale(1.35);
-    opacity: 0.95;
+    opacity: 0.9;
   }
 }
 
@@ -1705,10 +1641,6 @@ footer > small {
 
   .story-hero-box {
     padding: 24px 20px;
-  }
-
-  .chem-metrics-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .chem-lab-panel {
